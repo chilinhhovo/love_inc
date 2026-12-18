@@ -1,0 +1,232 @@
+/* THIS IS NOT YOURS. — Love, Inc.
+   Five colours, one typeface, hard edges. */
+
+:root {
+	--blue: #233cff;
+	--red: #ff532d;
+	--acid: #e8ff00;
+	--black: #141414;
+	--white: #f4f3ed;
+	--grey: #8a8984;
+
+	--sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+	--gutter: clamp(0.9rem, 2.2vw, 2rem);
+	--max: 1360px;
+	--snap: cubic-bezier(0.7, 0, 0.2, 1);
+	--out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* Aliases kept for the resource pages. */
+	--serif: var(--sans);
+	--cream: var(--white);
+	--paper: var(--white);
+	--burgundy: var(--blue);
+	--burgundy-deep: var(--black);
+	--rose: var(--red);
+	--rose-ink: var(--red);
+	--rose-soft: var(--acid);
+	--charcoal: var(--black);
+	--charcoal-soft: #4a4946;
+	--ash: var(--grey);
+	--line: rgb(20 20 20 / 0.18);
+	--line-strong: var(--black);
+	--ease: var(--out);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--white);
+	color: var(--black);
+	font-family: var(--sans);
+	font-size: 16px;
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.18em;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+::selection {
+	background: var(--acid);
+	color: var(--black);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--sans);
+	font-weight: 850;
+	font-stretch: 80%;
+	line-height: 0.92;
+	letter-spacing: -0.02em;
+	margin: 0;
+}
+
+h1 em,
+h2 em,
+h3 em {
+	font-style: normal;
+}
+
+p {
+	margin: 0 0 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		animation-delay: 0s !important;
+		transition-duration: 0.001ms !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ---------- Utilities ---------- */
+
+.wrap {
+	width: 100%;
+	max-width: var(--max);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+/* Small uppercase label: the system's voice. */
+.eyebrow,
+.label {
+	font-family: var(--sans);
+	font-size: 0.72rem;
+	font-weight: 600;
+	font-stretch: 100%;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.2;
+}
+
+.fine {
+	font-size: 0.8rem;
+	line-height: 1.45;
+	color: var(--charcoal-soft);
+}
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: absolute;
+	left: 1rem;
+	top: -100px;
+	z-index: 100;
+	background: var(--black);
+	color: var(--white);
+	padding: 0.6rem 1rem;
+	text-decoration: none;
+	font-weight: 700;
+}
+.skip-link:focus {
+	top: 1rem;
+}
+
+/* The one button: a hard black slab with an arrow. */
+.go {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.9em;
+	border: 0;
+	border-radius: 0;
+	background: var(--black);
+	color: var(--white);
+	padding: 0.85em 1.2em 0.9em;
+	font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+	font-weight: 800;
+	font-stretch: 90%;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	line-height: 1;
+	text-decoration: none;
+	transition: transform 0.25s var(--out);
+}
+.go::after {
+	content: '→';
+	font-weight: 500;
+	transition: transform 0.25s var(--out);
+}
+.go:hover::after,
+.go:focus-visible::after {
+	transform: translateX(0.35em);
+}
+.go:active {
+	transform: translateY(2px);
+}
+.go:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+/* Kept for resource pages: a plain outlined control. */
+.reply {
+	appearance: none;
+	background: transparent;
+	border: 2px solid currentColor;
+	border-radius: 0;
+	padding: 0.55rem 1rem;
+	font-weight: 700;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.reply:hover {
+	background: var(--black);
+	color: var(--white);
+}
