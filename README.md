@@ -82,13 +82,13 @@ This project uses **SvelteKit 3**:
 
 ### Deploy
 
-The site is fully prerendered with `@sveltejs/adapter-static`, so any static host works. To serve it from a sub-path (e.g. GitHub Pages), set `BASE_PATH`:
+The site is fully prerendered with `@sveltejs/adapter-static`. Pushing to `main` builds and deploys it to GitHub Pages using the workflow in `.github/workflows/deploy-pages.yml`. In the repository's **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. The first deployment will then be available at `https://chilinhhovo.github.io/love_inc/`.
 
 ```bash
-BASE_PATH=/this-is-not-yours pnpm build
+BASE_PATH=/love_inc pnpm build
 ```
 
-Before publishing, set `REPO_URL` in `src/lib/config.ts`. While it is empty, "source" links point to the About page.
+For another static host or a differently named GitHub repository, set `BASE_PATH` to the host's sub-path (or leave it empty when serving from a domain root). Update `REPO_URL` in `src/lib/config.ts` if the repository URL changes.
 
 ## Editing the piece
 
